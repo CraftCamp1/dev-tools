@@ -4,7 +4,7 @@
 export const SITE = {
   name: 'Dev Tools',
   origin: 'https://devtools.vivekbhange.tech',
-  repo: 'https://github.com/vivekbhange-hub/dev-tools',
+  repo: 'https://github.com/vivekbhange/dev-tools',
   author: 'Vivek Bhange',
   authorUrl: 'https://vivekbhange.tech',
   hub: 'https://vivekbhange.tech/tools/',

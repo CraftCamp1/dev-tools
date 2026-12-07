@@ -14,7 +14,7 @@ const speculation = JSON.stringify({ prerender: [{ where: { href_matches: '/*' }
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 // Every page credits the same person as vivekbhange.tech (same @id and profiles), so search and AI engines
 // can tell all these sites belong to one author.
-const PERSON = { '@type': 'Person', '@id': 'https://vivekbhange.tech/#person', name: 'Vivek Bhange', url: 'https://vivekbhange.tech/', sameAs: ['https://github.com/iamvivek1999', 'https://github.com/vivekbhange-hub', 'https://www.linkedin.com/in/vivek-bhange/', 'https://www.instagram.com/iamvivekbhange/', 'https://www.youtube.com/@WeWakeShorts', 'https://open.spotify.com/user/31ns6lzmrw5ojatkoc43hxmyazti?si=4460608f77124b2d'] };
+const PERSON = { '@type': 'Person', '@id': 'https://vivekbhange.tech/#person', name: 'Vivek Bhange', url: 'https://vivekbhange.tech/', sameAs: ['https://github.com/vivek-bhange', 'https://github.com/vivekbhange', 'https://www.linkedin.com/in/vivek-bhange/', 'https://www.instagram.com/iamvivekbhange/', 'https://www.youtube.com/@WeWakeShorts', 'https://open.spotify.com/user/31ns6lzmrw5ojatkoc43hxmyazti?si=4460608f77124b2d'] };
 const withPerson = (x: any): any => Array.isArray(x) ? x.map(withPerson)
   : x && typeof x === 'object' ? (x['@type'] === 'Person' && x.name === 'Vivek Bhange' ? PERSON : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, withPerson(v)])))
   : x;

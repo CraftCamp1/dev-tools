@@ -47,13 +47,34 @@ const withPerson = (x: any): any => Array.isArray(x) ? x.map(withPerson)
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap head-row">
-        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
-          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2.5" y="5.5" width="27" height="21" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="m8 12 4.5 4L8 20" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 20.5h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-          <span>{SITE.name}</span>
-        </a>
+        <div class="brand-wrap">
+          <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2.5" y="5.5" width="27" height="21" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><path d="m8 12 4.5 4L8 20" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 20.5h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <span class="brand-name">{SITE.name}</span>
+          </a>
+          <a class="byline" href="https://vivekbhange.tech" rel="author">by Vivek Bhange</a>
+        </div>
         <nav class="nav" aria-label="Main">
           <button type="button" popovertarget="menu-tools" class="nav-btn">All tools <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <a href="/privacy/" class="wide">Privacy</a>
+          <button type="button" class="suite-btn" popovertarget="suite-menu" aria-label="More free tools by Vivek Bhange" title="More free tools"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor"/></svg></button>
+          <div class="suite-menu" id="suite-menu" popover>
+            <h2>Free tools by Vivek Bhange</h2>
+            <ul class="suite-list">
+              <li><a href="https://pdf.vivekbhange.tech/" style="--dot:#ce2a29;--dot-d:#ff8074"><b>Private PDF</b><span>Merge, compress, convert and protect PDFs</span></a></li>
+              <li><a href="https://img.vivekbhange.tech/" style="--dot:#00758a;--dot-d:#00b6d3"><b>Image Tools</b><span>Compress, resize and convert images</span></a></li>
+              <li><a href="https://favicon.vivekbhange.tech/" style="--dot:#b24f00;--dot-d:#f68c36"><b>Favicon Generator</b><span>Every favicon size from one image</span></a></li>
+              <li><a href="https://svg.vivekbhange.tech/" style="--dot:#966100;--dot-d:#de9800"><b>SVG Tools</b><span>Optimise SVGs, convert to JSX and PNG</span></a></li>
+              <li><a href="https://color.vivekbhange.tech/" style="--dot:#b435a0;--dot-d:#e982d4"><b>Colour Tools</b><span>Convert, check contrast, build palettes</span></a></li>
+              <li><a href="https://qr.vivekbhange.tech/" style="--dot:#874cd4;--dot-d:#bb91ff"><b>QR Code Generator</b><span>QR codes that never expire</span></a></li>
+              <li><a href="https://markdown.vivekbhange.tech/" style="--dot:#006acf;--dot-d:#4babff"><b>Markdown Preview</b><span>Write Markdown with a live preview</span></a></li>
+              <li><a href="https://html.vivekbhange.tech/" style="--dot:#007a6b;--dot-d:#00bba5"><b>HTML Playground</b><span>HTML, CSS and JS with a live preview</span></a></li>
+              <li><a href="https://devtools.vivekbhange.tech/" style="--dot:#637200;--dot-d:#9cb11d" aria-current="true"><b>Dev Tools</b><span>JSON, JWT, regex, cron, diff and more</span></a></li>
+              <li><a href="https://pagespeed.vivekbhange.tech/" style="--dot:#007d26;--dot-d:#46bc69"><b>Page Speed Check</b><span>Core Web Vitals and what to fix first</span></a></li>
+              <li><a href="https://taglens.vivekbhange.tech/" style="--dot:#5b59e0;--dot-d:#959eff"><b>TagLens</b><span>Why a photo gets an “AI info” label</span></a></li>
+              <li class="suite-all"><a href="https://vivekbhange.tech/tools/"><b>All tools</b><span>Every free tool in one place</span></a></li>
+            </ul>
+          </div>
           <button type="button" class="theme-btn" data-theme-toggle aria-label="Theme: follows your system. Select to change." title="Theme: follows your system">
             <svg class="ti ti-system" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             <svg class="ti ti-light" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -123,15 +144,20 @@ const withPerson = (x: any): any => Array.isArray(x) ? x.map(withPerson)
         </div>
       </div>
       <div class="wrap more-tools">
-        <h2>More free tools by Vivek Bhange</h2>
-        <ul>
-          <li><a href="https://pdf.vivekbhange.tech/"><b>Private PDF</b><span>Merge, compress, convert and protect PDFs</span></a></li>
-          <li><a href="https://markdown.vivekbhange.tech/"><b>Markdown Preview</b><span>Live Markdown editor, HTML and PDF export</span></a></li>
-          <li><a href="https://pagespeed.vivekbhange.tech/"><b>Page Speed Check</b><span>Core Web Vitals and what to fix first</span></a></li>
-          <li><a href="https://html.vivekbhange.tech/"><b>HTML Playground</b><span>HTML, CSS and JS with a live preview</span></a></li>
-          <li><a href="https://taglens.vivekbhange.tech/"><b>TagLens</b><span>Why a photo gets an "AI info" label</span></a></li>
-          <li><a href="https://img.vivekbhange.tech/"><b>Image Tools</b><span>Compress, resize and convert images</span></a></li>
-          <li><a href="https://vivekbhange.tech/tools/"><b>All tools</b><span>Every free tool in one place</span></a></li>
+        <h2>More free tools by <a href="https://vivekbhange.tech" rel="author">Vivek Bhange</a></h2>
+        <ul class="suite-list">
+          <li><a href="https://pdf.vivekbhange.tech/" style="--dot:#ce2a29;--dot-d:#ff8074"><b>Private PDF</b><span>Merge, compress, convert and protect PDFs</span></a></li>
+          <li><a href="https://img.vivekbhange.tech/" style="--dot:#00758a;--dot-d:#00b6d3"><b>Image Tools</b><span>Compress, resize and convert images</span></a></li>
+          <li><a href="https://favicon.vivekbhange.tech/" style="--dot:#b24f00;--dot-d:#f68c36"><b>Favicon Generator</b><span>Every favicon size from one image</span></a></li>
+          <li><a href="https://svg.vivekbhange.tech/" style="--dot:#966100;--dot-d:#de9800"><b>SVG Tools</b><span>Optimise SVGs, convert to JSX and PNG</span></a></li>
+          <li><a href="https://color.vivekbhange.tech/" style="--dot:#b435a0;--dot-d:#e982d4"><b>Colour Tools</b><span>Convert, check contrast, build palettes</span></a></li>
+          <li><a href="https://qr.vivekbhange.tech/" style="--dot:#874cd4;--dot-d:#bb91ff"><b>QR Code Generator</b><span>QR codes that never expire</span></a></li>
+          <li><a href="https://markdown.vivekbhange.tech/" style="--dot:#006acf;--dot-d:#4babff"><b>Markdown Preview</b><span>Write Markdown with a live preview</span></a></li>
+          <li><a href="https://html.vivekbhange.tech/" style="--dot:#007a6b;--dot-d:#00bba5"><b>HTML Playground</b><span>HTML, CSS and JS with a live preview</span></a></li>
+          <li><a href="https://devtools.vivekbhange.tech/" style="--dot:#637200;--dot-d:#9cb11d" aria-current="true"><b>Dev Tools</b><span>JSON, JWT, regex, cron, diff and more</span></a></li>
+          <li><a href="https://pagespeed.vivekbhange.tech/" style="--dot:#007d26;--dot-d:#46bc69"><b>Page Speed Check</b><span>Core Web Vitals and what to fix first</span></a></li>
+          <li><a href="https://taglens.vivekbhange.tech/" style="--dot:#5b59e0;--dot-d:#959eff"><b>TagLens</b><span>Why a photo gets an “AI info” label</span></a></li>
+          <li class="suite-all"><a href="https://vivekbhange.tech/tools/"><b>All tools</b><span>Every free tool in one place</span></a></li>
         </ul>
       </div>
     </footer>

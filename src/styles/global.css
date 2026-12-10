@@ -251,3 +251,6 @@ textarea[readonly] { background: var(--bg-2); }
 /* Section headings sit below the compact page h1 in size, so the hierarchy reads correctly. */
 .section > .wrap > h2, .section > .narrow > h2 { font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.75rem); margin-bottom: 14px; }
 .section { padding-top: clamp(32px, 5vw, 56px); }
+
+/* "More free tools" row: solid colours instead of opacity, so the small text meets WCAG contrast in both themes. */
+.more-tools h2, .more-tools a span { opacity: 1; color: var(--ink-2); }

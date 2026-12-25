@@ -38,7 +38,7 @@ export const TOOLS = [
     steps: ['Paste your JSON into the box.', 'It is checked and formatted as you type. Pick Minify for one line, or sort the keys.', 'Copy the result or download it as a .json file.'],
     faq: [
       { q: 'Why does it say my JSON is invalid?', a: 'The most common causes are a trailing comma after the last item, single quotes instead of double quotes, keys without quotes, and comments. JSON allows none of these. The error message points at the exact line and column.' },
-      { q: 'Does it change my data?', a: 'No. Only whitespace changes, unless you tick "Sort keys", which reorders object keys alphabetically. Values are kept exactly. Very large numbers beyond 2⁵³ can lose precision, as in any JavaScript tool.' },
+      { q: 'Does it change my data?', a: 'No. Only whitespace changes, unless you tick "Sort keys", which reorders object keys alphabetically. Everything else is written back exactly as you pasted it, including long numbers, 1.10 and repeated keys.' },
       PRIVATE,
     ],
     related: ['json-to-csv', 'jwt-decoder', 'diff-checker'],
@@ -69,6 +69,7 @@ export const TOOLS = [
     faq: [
       { q: 'Does it handle commas and line breaks inside fields?', a: 'Yes. Quoted fields can contain commas, quotes (written as "") and line breaks, as in the CSV standard (RFC 4180). The delimiter (comma, semicolon, tab or pipe) is detected from the first line.' },
       { q: 'Why is "00123" still text?', a: 'Converting it to a number would lose the leading zeros, which usually matter in IDs, ZIP codes and phone numbers. Only values that survive the round trip are turned into numbers.' },
+      { q: 'What if two columns have the same name?', a: 'Both are kept. The first keeps its name and the next one gets a number, so phone and phone become phone and phone_2.' },
       PRIVATE,
     ],
     related: ['json-to-csv', 'json-formatter', 'diff-checker'],

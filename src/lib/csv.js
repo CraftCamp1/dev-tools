@@ -72,6 +72,21 @@ const infer = (v) => {
   return v;
 };
 
+/** Column names for the JSON keys. An empty one becomes column3; a repeated one gets a free number: phone, phone_2. */
+function columnNames(header) {
+  const names = header.map((x, i) => x.trim() || `column${i + 1}`);
+  const taken = new Set(names), used = new Set();
+  return names.map((n) => {
+    let name = n;
+    if (used.has(n)) {
+      for (let c = 2; taken.has(name); c++) name = `${n}_${c}`;
+      taken.add(name);
+    }
+    used.add(name);
+    return name;
+  });
+}
+
 /** CSV text → JSON text. With header, rows become objects; without, arrays. */
 export function csvToJson(text, { header = true, types = true, delimiter, indent = 2 } = {}) {
   const rows = parseCsv(text, delimiter || detectDelimiter(text));
@@ -80,7 +95,7 @@ export function csvToJson(text, { header = true, types = true, delimiter, indent
   let data;
   if (header) {
     const [h, ...body] = rows;
-    const names = h.map((x, i) => x.trim() || `column${i + 1}`);
+    const names = columnNames(h);
     data = body.map((r) => Object.fromEntries(names.map((n, i) => [n, conv(r[i] ?? '')])));
   } else data = rows.map((r) => r.map(conv));
   return JSON.stringify(data, null, indent);

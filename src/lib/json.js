@@ -91,14 +91,70 @@ export function explainError(text, err) {
   return { message: String(err?.message || err), line: null, col: null };
 }
 
-function sortDeep(v) {
-  if (Array.isArray(v)) return v.map(sortDeep);
-  if (v && typeof v === 'object') return Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortDeep(v[k])]));
-  return v;
+/** The parts of valid JSON as they are written: strings, numbers, words and the signs { } [ ] : and , */
+function tokenize(text) {
+  const out = [];
+  for (let i = 0; i < text.length;) {
+    const c = text[i];
+    if (c === ' ' || c === '\n' || c === '\t' || c === '\r') { i++; continue; }
+    let end = i + 1;
+    if (c === '"') {
+      while (text[end] !== '"') end += text[end] === '\\' ? 2 : 1;
+      end++;
+    } else if (!'{}[]:,'.includes(c)) {
+      while (end < text.length && !' \n\t\r{}[]:,'.includes(text[end])) end++;
+    }
+    out.push(text.slice(i, end));
+    i = end;
+  }
+  return out;
+}
+
+/** The same tokens with the keys of every object in alphabetical order. Repeated keys keep their order. */
+function sortTokens(tokens) {
+  let i = 0;
+  const value = () => {
+    const t = tokens[i++];
+    if (t === '[') {
+      const items = [];
+      while (tokens[i] !== ']') { items.push(value()); if (tokens[i] === ',') i++; }
+      i++;
+      return ['[', ...items.flatMap((x, n) => (n ? [',', x] : [x])), ']'];
+    }
+    if (t === '{') {
+      const entries = [];
+      while (tokens[i] !== '}') {
+        const key = tokens[i];
+        i += 2;
+        entries.push({ key, name: JSON.parse(key), value: value() });
+        if (tokens[i] === ',') i++;
+      }
+      i++;
+      entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+      return ['{', ...entries.flatMap((e, n) => [...(n ? [','] : []), e.key, ':', e.value]), '}'];
+    }
+    return t;
+  };
+  return [value()].flat(Infinity);
+}
+
+/** Writes tokens with line breaks and indentation, laid out as JSON.stringify does. */
+function layOut(tokens, pad) {
+  let out = '', depth = 0;
+  const line = () => `\n${pad.repeat(depth)}`;
+  tokens.forEach((t, i) => {
+    if (t === '{' || t === '[') { depth++; out += t; if (tokens[i + 1] !== (t === '{' ? '}' : ']')) out += line(); }
+    else if (t === '}' || t === ']') { depth--; out += (tokens[i - 1] === (t === '}' ? '{' : '[') ? '' : line()) + t; }
+    else if (t === ',') out += t + line();
+    else out += t === ':' ? ': ' : t;
+  });
+  return out;
 }
 
 /**
- * mode: 'format' | 'minify'. indent: number of spaces or '\t'.
+ * Only the whitespace changes: numbers, strings and keys are written back exactly as they came in.
+ * JSON.stringify would round long numbers, drop repeated keys and move keys such as "2" to the front.
+ * mode: 'format' | 'minify'. indent: number of spaces or 'tab'.
  * Returns { ok: true, output, stats } or { ok: false, error: { message, line, col } }.
  */
 export function formatJson(text, { mode = 'format', indent = 2, sortKeys = false } = {}) {
@@ -106,9 +162,11 @@ export function formatJson(text, { mode = 'format', indent = 2, sortKeys = false
   if (!src.trim()) return { ok: false, error: { message: 'Paste some JSON first.', line: null, col: null } };
   let value;
   try { value = JSON.parse(src); } catch (e) { return { ok: false, error: explainError(src, e) }; }
-  if (sortKeys) value = sortDeep(value);
-  const output = mode === 'minify' ? JSON.stringify(value) : JSON.stringify(value, null, indent === 'tab' ? '\t' : Number(indent));
-  return { ok: true, output, stats: stats(value) };
+  let tokens = tokenize(src);
+  if (sortKeys) tokens = sortTokens(tokens);
+  const output = mode === 'minify' ? tokens.join('') : layOut(tokens, indent === 'tab' ? '\t' : ' '.repeat(Number(indent)));
+  // Count keys in the text, so a repeated key counts as often as it is written.
+  return { ok: true, output, stats: { ...stats(value), keys: tokens.filter((t) => t === ':').length } };
 }
 
 export function stats(value) {

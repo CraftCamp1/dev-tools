@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: CSV to JSON kept only the last of several columns with the same name. They now become `phone`, `phone_2` and so on (#1).
+- Fixed: the JSON formatter rounded long numbers, changed values such as `1.10`, dropped repeated keys and moved keys such as `"2"` to the front. It now changes only the whitespace, and the order when "Sort keys" is ticked (#2).
+
 ## 0.1.0 (2026-12-01)
 
 First release at https://devtools.vivekbhange.tech.

@@ -23,6 +23,21 @@ test('JSON: format, minify, sort keys, and error line/column', () => {
   assert.deepEqual(lineCol('ab\ncd', 4), { line: 2, col: 2 });
 });
 
+test('JSON: formatting changes only the whitespace', () => {
+  const src = String.raw`{"order_id":12345678901234567890,"price":1.10,"b":1,"2":"x","tag":"a","tag":"b","big":1e400,"s":"a, {b}: [\"c\"] \\","u":"\u00e9\/","e":{},"l":[ ],"n":[-0,1E5,null,true]}`;
+  const min = src.replace('[ ]', '[]');
+  assert.equal(formatJson(src, { mode: 'minify' }).output, min);
+  assert.equal(formatJson(formatJson(src).output, { mode: 'minify' }).output, min);
+  assert.equal(formatJson(src).stats.keys, 12, 'a repeated key counts twice');
+  assert.equal(formatJson('{"b":1.0,"10":1,"a":{"d":2,"c":1},"2":[{"z":1,"y":2}],"b":2.0}', { mode: 'minify', sortKeys: true }).output,
+    '{"10":1,"2":[{"y":2,"z":1}],"a":{"c":1,"d":2},"b":1.0,"b":2.0}');
+  // Where nothing special is involved, the layout is the one of JSON.stringify.
+  for (const v of [null, 'x', 3, [], {}, [[]], [{}], { a: [] }, { a: { b: [1, { c: 'é "q" \\ \n' }] }, d: [[1, 2], [3]] }]) {
+    for (const [indent, arg] of [[2, 2], [4, 4], ['tab', '\t'], ['2', 2]]) assert.equal(formatJson(JSON.stringify(v), { indent }).output, JSON.stringify(v, null, arg));
+    assert.equal(formatJson(JSON.stringify(v, null, 3), { mode: 'minify' }).output, JSON.stringify(v));
+  }
+});
+
 test('CSV: quotes, embedded commas and newlines, round trip', () => {
   const rows = parseCsv('name,quote\r\n"Doe, Jane","She said ""hi""\nthen left"\nBob,ok');
   assert.deepEqual(rows, [['name', 'quote'], ['Doe, Jane', 'She said "hi"\nthen left'], ['Bob', 'ok']]);
@@ -38,6 +53,9 @@ test('JSON ⇄ CSV: nested objects flatten, types are inferred', () => {
   assert.deepEqual(json, [{ id: 1, name: 'Asha', active: true }, { id: 2, name: 'Ravi, K', active: false }]);
   assert.deepEqual(JSON.parse(csvToJson('a,b\n1,2', { header: false, types: false })), [['a', 'b'], ['1', '2']]);
   assert.equal(JSON.parse(csvToJson('zip\n00123')).at(0).zip, '00123', 'leading zeros stay text');
+  // Repeated column names are all kept, without taking the name of a real column.
+  assert.deepEqual(JSON.parse(csvToJson('name,phone,phone\nAsha,111,222')), [{ name: 'Asha', phone: 111, phone_2: 222 }]);
+  assert.deepEqual(JSON.parse(csvToJson('a, a ,a_2,a,,column5,column5\n1,2,3,4,5,6,7')), [{ a: 1, a_3: 2, a_2: 3, a_4: 4, column5: 5, column5_2: 6, column5_3: 7 }]);
 });
 
 test('Base64: UTF-8 text, URL-safe, binary detection; URL encoding', () => {

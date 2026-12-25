@@ -97,9 +97,21 @@ function phrase(field, kind) {
   return joinList(items);
 }
 
+// Steps restart at each hour or day. Describe uneven steps as their
+// actual clock values, using the same wording as an explicit list.
+function clockField(field, period) {
+  if (!/^\*\/\d+$/.test(field.raw)) return field;
+  const step = Number(field.raw.slice(2));
+  if (step === 1) return { ...field, raw: '*', any: true };
+  if (period % step !== 0) return { ...field, raw: field.values.join(',') };
+  return field;
+}
+
 export function describeCron(expr) {
   const c = typeof expr === 'string' ? parseCron(expr) : expr;
-  const { minute, hour, dom, month, dow } = c;
+  const { dom, month, dow } = c;
+  const minute = clockField(c.minute, 60);
+  const hour = clockField(c.hour, 24);
   const single = (f) => !f.any && f.values.length === 1 && !f.raw.includes('/') && !f.raw.includes('-');
   const plainList = (f) => !f.any && !/[/-]/.test(f.raw);
   let time;

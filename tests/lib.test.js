@@ -104,6 +104,10 @@ test('cron: parse errors, descriptions and next runs (UTC)', () => {
   assert.throws(() => parseCron('0 0 * * * *'), /6 fields/);
   assert.throws(() => parseCron('60 * * * *'), /between 0 and 59/);
   assert.equal(describeCron('30 9 * * 1-5'), 'At 09:30, on Monday through Friday.');
+  assert.equal(describeCron('*/45 * * * *'), 'At minutes 0 and 45.');
+  assert.equal(describeCron('*/7 * * * *'), 'At minutes 0, 7, 14, 21, 28, 35, 42, 49 and 56.');
+  assert.equal(describeCron('0 */5 * * *'), 'At 00:00, 05:00, 10:00, 15:00 and 20:00.');
+  assert.equal(describeCron('*/1 * * * *'), 'Every minute.');
   assert.equal(describeCron('*/15 * * * *'), 'Every 15 minutes.');
   assert.equal(describeCron('0 * * * *'), 'At the start of every hour.');
   assert.equal(describeCron('0 0 1 */3 *'), 'At 00:00, on the 1st of the month, in every 3 months.');
